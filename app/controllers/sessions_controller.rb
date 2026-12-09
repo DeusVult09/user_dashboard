@@ -1,5 +1,6 @@
 class SessionsController < ApplicationController
   before_action :set_user, only: %i[create]
+  skip_before_action :require_login, only: %i[new create]
 
   def new
   end
@@ -29,7 +30,7 @@ class SessionsController < ApplicationController
     reset_session
     session[:user_id] = @user.id 
     @user.update_columns(last_login_at: Time.current)
-    redirect_to root_path, notice: "Welcome to the User Dashboard"
+    redirect_to root_path, notice: "You successfully logged in"
   end
 
   def login_reject(message = "Email or password is incorrect")

@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::Base
   stale_when_importmap_changes
   before_action :check_user_status
-  before_action :require_login, %i[new create]
+  before_action :require_login
   helper_method :current_user
 
   private 
