@@ -64,3 +64,5 @@ group :test do
   gem "selenium-webdriver"
   gem "dotenv-rails"
 end
+
+gem "pagy", "~> 43.8"
