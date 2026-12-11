@@ -33,7 +33,7 @@ class SessionsController < ApplicationController
     reset_session
     session[:user_id] = @user.id 
     @user.update_columns(last_login_at: Time.current)
-    redirect_to root_path, notice: "You successfully logged in"
+    redirect_to root_path, notice: "You successfully logged in!"
   end
 
   def login_reject(message = "Email or password is incorrect")

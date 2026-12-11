@@ -33,7 +33,7 @@ class UsersController < ApplicationController
 
   def bulk_destroy
     selected_users.destroy_all
-    redirect_to users_path, notice: "Users were deleted"
+    redirect_to users_path, notice: "Users were deleted!"
   end
 
   private
