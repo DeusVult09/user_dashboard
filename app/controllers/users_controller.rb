@@ -1,6 +1,8 @@
 class UsersController < ApplicationController
   before_action :set_user, only: %i[destroy]
   skip_before_action :require_login, only: %i[new create]
+  before_action :user_check, only: %i[update destroy]
+  before_action :status_check, only: %i[update destroy]
 
   def index
     @users = User.all
@@ -26,15 +28,13 @@ class UsersController < ApplicationController
   end
 
   def bulk_update
-    @users = users.where(id: params[user_ids])
-    @users.update_all(active: false)
+    selected_users.update_all(status: params[:status])
 
     redirect_to users_path, notice: "Users updated!"
   end
 
   def bulk_destroy
-    @users = users.where(id: params[user_ids])
-    @users.destroy_all
+    selected_users.destroy_all
 
     redirect_to users_path, notice: "Users were deleted"
   end
