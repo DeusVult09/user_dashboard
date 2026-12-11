@@ -1,4 +1,109 @@
-<h1>User Dashboard is coming up soon</h1>
+
+<h1 class="text-center" pt-5>User Dashboard </h1>  
+
+<div class="container py-4">
+  <%= form_with url: bulk_update_users_path, method: :patch, local: true do %>
+    <div class="d-flex justify-content-between align-items-center mb-3 p-2 bg-light border rounded">
+      <div class="btn-toolbar gap-2" role="toolbar" aria-label="User actions">
+        <button type="submit"
+                name="status"
+                value="blocked"
+                formaction="<%= bulk_update_users_path %>"
+                formmethod="post"
+                class="btn btn-outline-primary"
+                data-bs-toggle="tooltip"
+                title="Block selected users">
+          <i class="bi bi-lock-fill me-1"></i> Block
+        </button>
+
+        <button type="submit"
+                name="status"
+                value="active"
+                formaction="<%= bulk_update_users_path %>"
+                formmethod="post"
+                class="btn btn-outline-secondary"
+                data-bs-toggle="tooltip"
+                title="Unblock selected users"
+                aria-label="Unblock">
+          <i class="bi bi-unlock-fill"></i>
+        </button>
+
+        <button type="submit"
+                formaction="<%= bulk_destroy_users_path %>"
+                formmethod="post"
+                name="_method"
+                value="delete"
+                class="btn btn-outline-danger"
+                data-bs-toggle="tooltip"
+                title="Delete selected users"
+                aria-label="Delete">
+          <i class="bi bi-trash-fill"></i>
+        </button>
+      </div>
+
+      <span class="text-muted small">
+        Signed in as <strong><%= current_user.name %></strong>
+      </span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle border">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 40px;">
+              <input type="checkbox"
+                     id="select-all"
+                     class="form-check-input"
+                     aria-label="Select all users">
+            </th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Last seen</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr class="<%= 'text-muted' if user.blocked? %>">
+              <td>
+                <%= check_box_tag "user_ids", user.id, false, class: "form-check-input user-checkbox", aria: { label: "Select #{user.name}" } %>
+              </td>
+              <td>
+                <div class="<%= 'text-decoration-line-through' if user.blocked? %> fw-semibold">
+                  <%= user.name %>
+                </div>
+                <% if user.job_position.present? %>
+                  <div class="small text-muted"><%= user.job_position %></div>
+                <% end %>
+              </td>
+              <td><%= user.email %></td>
+              <td>
+                <% if user.last_login_at.present? %>
+                  <span data-bs-toggle="tooltip" title="<%= user.last_login_at.strftime('%Y-%m-%d %H:%M:%S UTC') %>">
+                    <%= time_ago_in_words(user.last_login_at) %> ago
+                  </span>
+                <% else %>
+                  <span class="text-muted">Never</span>
+                <% end %>
+              </td>
+              <td>
+                <% if user.blocked? %>
+                  <span class="badge bg-secondary">Blocked</span>
+                <% else %>
+                  <span class="badge bg-success">Active</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <div class="d-flex justify-content-center mt-3">
+    <%== @pagy.series_nav(:bootstrap) %>
+  </div>
+</div>
 
 
 <%= link_to "Sign up", new_user_path %>

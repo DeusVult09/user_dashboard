@@ -5,7 +5,7 @@ class UsersController < ApplicationController
   before_action :status_check, only: :bulk_update
 
   def index
-    @users, @pagy = pagy(User.latest, limit: 15)
+    @pagy, @users = pagy(User.latest, limit: 15)
   end
 
   def new
