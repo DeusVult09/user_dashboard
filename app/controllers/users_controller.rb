@@ -1,11 +1,10 @@
 class UsersController < ApplicationController
-  before_action :set_user, only: %i[destroy]
   skip_before_action :require_login, only: %i[new create]
+   skip_before_action :check_user_status, only: %i[new create]
   before_action :user_check, only: %i[update destroy]
   before_action :status_check, only: %i[update destroy]
 
   def index
-    @users = User.all
     @users, @pagy = pagy(User.latest, limit: 15)
   end
 
@@ -53,9 +52,6 @@ class UsersController < ApplicationController
     User.where(params[:user_ids]) 
   end
 
-  def set_user
-    @user = User.find(params[:id])
-  end
 
   def user_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation, :job_position)
