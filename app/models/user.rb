@@ -6,4 +6,6 @@ class User < ApplicationRecord
   normalizes :email, with: -> email { email.strip.downcase }
 
   enum :status, { active: "active", blocked: "blocked" }, validate: true
+  
+  scope :latest, -> { User.order(last_login_at: :desc, id: :desc)  }
 end

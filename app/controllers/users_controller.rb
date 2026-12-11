@@ -4,6 +4,7 @@ class UsersController < ApplicationController
 
   def index
     @users = User.all
+    @users, @pagy = pagy(User.latest, limit: 15)
   end
 
   def new
