@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   resource :session, only: [:new, :create, :destroy]
   resources :users, only: [:new, :create, :index] do 
     collection do 
-      patch :bulk_update
+      post :bulk_update
       delete :bulk_destroy
     end
   end
