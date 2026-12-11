@@ -1,18 +1,21 @@
 class SessionsController < ApplicationController
   before_action :set_user, only: %i[create]
   skip_before_action :require_login, only: %i[new create]
+  skip_before_action :check_user_status, only: %i[new create]
 
   def new
   end
 
   def create
     return user_login if user_authenticated? && @user.active?
-    return login_reject("Your account is blocked") if @user.blocked?
+    return login_reject("Your account is blocked") if user_authenticated? && @user&.blocked?
+
     login_reject
   end
 
   def destroy
     reset_session
+
     redirect_to new_session_path, notice: "User logged out", status: :see_other
   end
 
