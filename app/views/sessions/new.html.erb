@@ -14,4 +14,11 @@
   </p>
 <% end %>
 
-<%= link_to "Sign up", new_user_path %>
+
+<% if current_user %>
+    <span><%= current_user.name %></span>
+    <%= button_to "Log out", session_path, method: :delete, class: "btn btn-outline-secondary" %>
+<% else %>
+    <%= link_to "Sign up", new_user_path, class: "btn btn-outline-info" %>
+<% end %><br><br>
+

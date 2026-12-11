@@ -28,16 +28,6 @@
   </head>
 
   <body>
-    <nav class="d-flex align-items-center gap-2 m-3 pt-2">
-      <% if current_user %>
-        <span><%= current_user.name %></span>
-        <%= button_to "Log out", session_path, method: :delete, class: "btn btn-outline-secondary" %>
-      <% else %>
-        <%= link_to "Sign up", new_user_path, class: "btn btn-outline-info" %>
-        <%= link_to "Log in", new_session_path, class: "btn btn-outline-info" %>
-      <% end %><br><br>
-    </nav>
-
     <%= render "shared/flash" %>
     <%= yield %>
   </body>
