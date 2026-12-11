@@ -9,7 +9,7 @@
     <% end %><br><br>
 </nav>
 
-<div class="container py-4">
+<div class="container py-4" data-controller="selection">
   <h1 class="text-center">User Dashboard </h1><br>
   <%= form_with url: bulk_update_users_path, method: :patch, local: true do %>
     <div class="d-flex justify-content-between align-items-center mb-3 p-2 bg-light border rounded">
@@ -63,7 +63,9 @@
               <input type="checkbox"
                      id="select-all"
                      class="form-check-input"
-                     aria-label="Select all users">
+                     aria-label="Select all users"
+                     data-selection-target="selectAll" 
+                     data-action="change->selection#toggleAll">
             </th>
             <th>Name</th>
             <th>Email</th>
@@ -74,8 +76,9 @@
         <tbody>
           <% @users.each do |user| %>
             <tr class="<%= 'text-muted' if user.blocked? %>">
-              <td>
-                <%= check_box_tag "user_ids", user.id, false, class: "form-check-input user-checkbox", aria: { label: "Select #{user.name}" } %>
+              <td >
+                <%= check_box_tag "user_ids", user.id, false, class: "form-check-input user-checkbox", aria: { label: "Select #{user.name}" }, 
+                data: { selection_target: "checkbox", action: "change->selection#syncSelectAll" } %>
               </td>
               <td>
                 <div class="<%= 'text-decoration-line-through' if user.blocked? %> fw-semibold">
