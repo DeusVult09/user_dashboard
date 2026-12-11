@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   skip_before_action :require_login, only: %i[new create]
-   skip_before_action :check_user_status, only: %i[new create]
+  skip_before_action :check_user_status, only: %i[new create]
   before_action :user_check, only: %i[update destroy]
   before_action :status_check, only: %i[update destroy]
 
@@ -28,13 +28,11 @@ class UsersController < ApplicationController
 
   def bulk_update
     selected_users.update_all(status: params[:status])
-
     redirect_to users_path, notice: "Users updated!"
   end
 
   def bulk_destroy
     selected_users.destroy_all
-
     redirect_to users_path, notice: "Users were deleted"
   end
 
@@ -49,7 +47,7 @@ class UsersController < ApplicationController
   end
 
   def selected_users 
-    User.where(params[:user_ids]) 
+    User.where(id: params[:user_ids]) 
   end
 
 
