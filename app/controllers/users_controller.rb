@@ -1,8 +1,8 @@
 class UsersController < ApplicationController
   skip_before_action :require_login, only: %i[new create]
   skip_before_action :check_user_status, only: %i[new create]
-  before_action :user_check, only: %i[update destroy]
-  before_action :status_check, only: %i[update destroy]
+  before_action :user_check, only: [:bulk_destroy, :bulk_update]
+  before_action :status_check, only: :bulk_update
 
   def index
     @users, @pagy = pagy(User.latest, limit: 15)
