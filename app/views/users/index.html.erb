@@ -1,13 +1,4 @@
 
-<nav class="d-flex align-items-center gap-2 m-3 pt-2">
-    <% if current_user %>
-      <span><%= current_user.name %></span>
-      <%= button_to "Log out", session_path, method: :delete, class: "btn btn-outline-secondary" %>
-    <% else %>
-      <%= link_to "Sign up", new_user_path, class: "btn btn-outline-info" %>
-      <%= link_to "Log in", new_session_path, class: "btn btn-outline-info" %>
-    <% end %><br><br>
-</nav>
 
 <div class="container py-4" data-controller="selection">
   <h1 class="text-center">User Dashboard </h1><br>
