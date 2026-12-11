@@ -25,11 +25,33 @@ class UsersController < ApplicationController
     render :new, status: :unprocessable_entity
   end
 
-  def destroy
-    
+  def bulk_update
+    @users = users.where(id: params[user_ids])
+    @users.update_all(active: false)
+
+    redirect_to users_path, notice: "Users updated!"
+  end
+
+  def bulk_destroy
+    @users = users.where(id: params[user_ids])
+    @users.destroy_all
+
+    redirect_to users_path, notice: "Users were deleted"
   end
 
   private
+
+  def status_check
+    redirect_to users_path, alert: "Invalid status" unless ["active", "blocked"].include?(params[:status])
+  end
+
+  def user_check
+    redirect_to users_path, alert: "No users selected" if params[:user_ids].blank?
+  end
+
+  def selected_users 
+    User.where(params[:user_ids]) 
+  end
 
   def set_user
     @user = User.find(params[:id])
