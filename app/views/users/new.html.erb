@@ -1,52 +1,52 @@
-<h3>Sign up</h3>
-<% if @user.errors.any? %>
-  <ul>
-    <% @user.errors.full_messages.each do |msg| %>
-      <li><%= msg %></li>
-    <% end %>
-  </ul>
-<% end %>
+<main class="d-flex align-items-center justify-content-center min-vh-100 bg-body-tertiary py-4 px-3">
+  <div class="card shadow-sm" style="max-width: 420px; width: 100%;">
+    <div class="card-body p-4">
+      <h1 class="fs-4 fw-semibold mb-3">Register your account</h1>
 
-<%= form_with model: @user do |f| %>
-  <div class="field">
-    <p><%= f.label :name %></p>
-    <p><%= f.text_field :name %></p>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger py-2">
+          <ul class="mb-0 ps-3 small">
+            <% @user.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: @user, local: true do |f| %>
+        <div class="mb-3">
+          <%= f.label :name, "Name", class: "form-label small" %>
+          <%= f.text_field :name, class: "form-control", autocomplete: "name", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :job_position, "Job Title", class: "form-label small" %>
+          <%= f.text_field :job_position, class: "form-control", autocomplete: "organization-title" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :email, "Email", class: "form-label small" %>
+          <%= f.email_field :email, class: "form-control", autocomplete: "username", required: true %>
+        </div>
+
+        <div class="mb-2">
+          <%= f.label :password, "Password", class: "form-label small" %>
+          <%= f.password_field :password, class: "form-control", autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password_confirmation, "Password Confirmation", class: "form-label small" %>
+          <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password", required: true %>
+        </div>
+
+        <p class="small text-body-secondary mb-3">Any non-empty password is allowed (even 1 character).</p>
+
+        <%= f.submit "Create account", class: "btn btn-primary w-100 mb-3" %>
+      <% end %>
+
+      <div class="text-center small">
+        Already have an account? <%= link_to "Log in", new_session_path, class: "text-decoration-none" %>
+      </div>
+    </div>
   </div>
-
-  <div class="field">
-    <p><%= f.label :job_title%></p>
-    <p><%= f.text_field :job_title %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-
- <% if current_user %>
-    <span><%= current_user.name %></span>
-    <%= button_to "Log out", session_path, method: :delete, class: "btn btn-outline-secondary" %>
- <% else %>
-    <%= link_to "Log in", new_session_path, class: "btn btn-outline-info" %>
- <% end %><br><br>
-
-
+</main>
